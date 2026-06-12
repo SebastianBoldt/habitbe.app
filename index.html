@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-itunes-app" content="app-id=1527811684">
-    <title>HabitBe - Habit Tracker App for iPhone & iPad | Build Better Routines</title>
-    <meta name="description" content="HabitBe is a privacy-focused habit tracker app for iPhone and iPad. Track daily habits, view progress insights, use home screen widgets, and build better routines — no account needed, one-time purchase.">
+    <title>HabitBe - Habit Tracker App for iPhone, iPad & Mac | Build Better Routines</title>
+    <meta name="description" content="HabitBe is a privacy-focused habit tracker app for iPhone, iPad, and Mac. Track daily habits, view progress insights, use home screen widgets, and build better routines — no account needed, one-time purchase.">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#1b1b24">
     <link rel="canonical" href="https://habitbe.app/">
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="HabitBe">
     <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://habitbe.app/">
-    <meta property="og:title" content="HabitBe - Habit Tracker App for iPhone & iPad">
+    <meta property="og:title" content="HabitBe - Habit Tracker App for iPhone, iPad & Mac">
     <meta property="og:description" content="A clean, privacy-focused habit tracker that helps you build better routines. Track daily habits, view streaks and insights, and stay on track with widgets — no account required.">
     <meta property="og:image" content="https://habitbe.app/habitbe-hero.png">
     <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HabitBe - Habit Tracker App for iPhone & iPad">
+    <meta name="twitter:title" content="HabitBe - Habit Tracker App for iPhone, iPad & Mac">
     <meta name="twitter:description" content="A clean, privacy-focused habit tracker that helps you build better routines. Track daily habits, view streaks and insights, and stay on track with widgets.">
     <meta name="twitter:image" content="https://habitbe.app/habitbe-hero.png">
 
@@ -76,11 +76,17 @@
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
                         'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'float-slow': 'float 9s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 5s ease-in-out infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0)' },
                             '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+                            '50%': { opacity: '0.9', transform: 'scale(1.06)' },
                         }
                     }
                 }
@@ -91,16 +97,143 @@
     <style>
         /* Custom Utilities */
         .glass {
-            background: rgba(26, 26, 35, 0.85);
-            backdrop-filter: blur(12px);
+            background: rgba(26, 26, 35, 0.72);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.5);
         }
-        
+
+        @keyframes gradient-pan {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         .text-gradient {
-            background: linear-gradient(to right, #5753D5, #AE52DE);
+            background: linear-gradient(90deg, #5753D5, #AE52DE, #837ff0, #5753D5);
+            background-size: 300% 100%;
+            animation: gradient-pan 9s ease infinite;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        /* Primary gradient button with shine sweep */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #5753D5 0%, #7a55e0 55%, #AE52DE 100%);
+            background-size: 180% 180%;
+            animation: gradient-pan 7s ease infinite;
+            box-shadow: 0 10px 30px -8px rgba(87, 83, 213, 0.55),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px -10px rgba(174, 82, 222, 0.5),
+                        0 10px 25px -8px rgba(87, 83, 213, 0.55),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+        .btn-primary:hover::after {
+            left: 130%;
+        }
+
+        /* Subtle dot/grid backdrop for the hero */
+        .bg-grid {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 10%, black 25%, transparent 72%);
+            mask-image: radial-gradient(ellipse 75% 65% at 50% 10%, black 25%, transparent 72%);
+        }
+
+        /* Feature cards: soft gradient surface + animated gradient border on hover */
+        .feature-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(46, 46, 58, 0.85) 0%, rgba(32, 32, 42, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(140deg, rgba(87, 83, 213, 0.7), transparent 38%, transparent 62%, rgba(174, 82, 222, 0.6));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -20px rgba(87, 83, 213, 0.3),
+                        0 18px 36px -18px rgba(0, 0, 0, 0.7),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Gradient icon badges */
+        .icon-badge {
+            background: linear-gradient(135deg, rgba(87, 83, 213, 0.3), rgba(174, 82, 222, 0.14));
+            border: 1px solid rgba(131, 127, 240, 0.28);
+            box-shadow: 0 8px 22px -8px rgba(87, 83, 213, 0.45),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+        .group:hover .icon-badge {
+            transform: scale(1.08) rotate(-3deg);
+            box-shadow: 0 14px 30px -8px rgba(87, 83, 213, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* Review cards */
+        .review-card {
+            background: linear-gradient(180deg, rgba(46, 46, 58, 0.75) 0%, rgba(33, 33, 43, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.55),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: border-color 0.45s ease, box-shadow 0.45s ease;
+        }
+        .review-card:hover {
+            border-color: rgba(131, 127, 240, 0.4);
+            box-shadow: 0 24px 48px -18px rgba(87, 83, 213, 0.35),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* CTA panel */
+        .cta-panel {
+            background:
+                radial-gradient(120% 160% at 15% 0%, rgba(87, 83, 213, 0.35) 0%, transparent 55%),
+                radial-gradient(120% 160% at 90% 100%, rgba(174, 82, 222, 0.28) 0%, transparent 55%),
+                linear-gradient(180deg, rgba(46, 46, 58, 0.9), rgba(27, 27, 36, 0.95));
+            border: 1px solid rgba(131, 127, 240, 0.22);
+            box-shadow: 0 40px 80px -30px rgba(87, 83, 213, 0.35),
+                        0 20px 40px -20px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
         /* Hide scrollbar for clean horizontal scroll if needed */
@@ -111,12 +244,24 @@
         /* Fade In Animation Classes */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+            transform: translateY(36px) scale(0.985);
+            filter: blur(6px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.active {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                filter: none;
+                transition: none;
+            }
         }
 
         /* Feature Image Placeholder */
@@ -144,6 +289,10 @@
         .scroll-track:hover {
             animation-play-state: paused;
         }
+        .marquee-mask {
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
 
     </style>
 
@@ -153,9 +302,9 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "HabitBe",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS, macOS",
         "applicationCategory": "LifestyleApplication",
-        "description": "A clean, privacy-focused habit tracker for iPhone and iPad. Track daily habits, view progress insights, and stay on track with home screen widgets.",
+        "description": "A clean, privacy-focused habit tracker for iPhone, iPad, and Mac. Track daily habits, view progress insights, and stay on track with home screen widgets.",
         "url": "https://habitbe.app",
         "downloadUrl": "https://apps.apple.com/app/habit-tracker-habitbe/id1527811684",
         "screenshot": "https://habitbe.app/habitbe-hero.png",
@@ -192,6 +341,9 @@
 </head>
 <body class="bg-neutral-900 text-neutral-100 font-sans selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
+<!-- Scroll Progress Bar -->
+<div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 z-[60] bg-gradient-to-r from-brand-500 via-brand-400 to-[#AE52DE] rounded-r-full shadow-[0_0_12px_rgba(131,127,240,0.7)]"></div>
+
 <main>
     <!-- Navigation -->
     <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
@@ -210,7 +362,7 @@
             <div class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
                 <a href="#features" class="hover:text-brand-400 transition-colors">Features</a>
                 <a href="#reviews" class="hover:text-brand-400 transition-colors">Reviews</a>
-                <a href="https://apps.apple.com/de/app/habit-tracker-habitbe/id1527811684" target="_blank" class="bg-brand-500 text-white px-5 py-2 rounded-full font-bold hover:bg-brand-600 transition-all transform hover:scale-105 shadow-lg shadow-brand-500/20">
+                <a href="https://apps.apple.com/de/app/habit-tracker-habitbe/id1527811684" target="_blank" class="btn-primary text-white px-5 py-2 rounded-full font-bold">
                     Download
                 </a>
             </div>
@@ -236,19 +388,21 @@
     <header class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
         <!-- Background Glows -->
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none">
+            <div class="absolute inset-0 bg-grid"></div>
             <div class="absolute top-[-10%] right-[-20%] w-[50rem] h-[50rem] bg-brand-900/50 rounded-full blur-[100px] animate-float-delayed"></div>
             <div class="absolute bottom-[-10%] left-[-20%] w-[40rem] h-[40rem] bg-purple-900/30 rounded-full blur-[100px] animate-float"></div>
+            <div class="absolute top-[20%] left-[35%] w-[24rem] h-[24rem] bg-brand-500/10 rounded-full blur-[90px] animate-float-slow"></div>
         </div>
 
         <div class="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
             <!-- Text Content -->
             <div class="text-center lg:text-left reveal">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-900/40 border border-brand-800 text-xs font-semibold text-brand-400 mb-6 uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-900/40 border border-brand-400/25 text-xs font-semibold text-brand-400 mb-6 uppercase tracking-wider shadow-lg shadow-brand-500/10 backdrop-blur-sm">
                     <span class="relative flex h-2 w-2">
                       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
                       <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
                     </span>
-                    Now available for iPhone & iPad
+                    Now available for iPhone, iPad & Mac
                 </div>
                 <h1 class="text-5xl lg:text-7xl font-display font-bold text-neutral-100 leading-[1.1] mb-6">
                     Manage your daily Routine <br />
@@ -260,7 +414,7 @@
                     and keep full control of your data—simple, effective, and distraction-free.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                    <a href="https://apps.apple.com/de/app/habit-tracker-habitbe/id1527811684" target="_blank" class="px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white rounded-2xl font-bold text-lg transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 flex items-center justify-center gap-3 group">
+                    <a href="https://apps.apple.com/de/app/habit-tracker-habitbe/id1527811684" target="_blank" class="btn-primary px-8 py-4 text-white rounded-2xl font-bold text-lg flex items-center justify-center gap-3">
                         <i class="ph ph-download-simple font-bold"></i>
                         <span>Download on the App Store</span>
                     </a>
@@ -272,27 +426,36 @@
                     </a>
                 </div>
 
-                <div class="mt-8 flex items-center justify-center lg:justify-start gap-6 text-sm text-neutral-400">
+                <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-neutral-400">
                     <div class="flex items-center gap-2">
                         <i class="ph ph-device-mobile-camera text-lg"></i> iPhone
                     </div>
                     <div class="flex items-center gap-2">
                         <i class="ph ph-device-tablet-camera text-lg"></i> iPad
                     </div>
+                    <div class="flex items-center gap-2">
+                        <i class="ph ph-desktop text-lg"></i> Mac
+                    </div>
                 </div>
             </div>
 
             <!-- Hero Image from Screenshot -->
             <div class="relative lg:h-[700px] flex justify-center items-center reveal delay-200">
+                <!-- Glow behind the phone -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="w-[20rem] h-[20rem] lg:w-[30rem] lg:h-[30rem] rounded-full bg-gradient-to-tr from-brand-500/40 via-brand-400/20 to-[#AE52DE]/30 blur-[90px] animate-pulse-glow"></div>
+                </div>
+
                 <div class="relative w-full h-full flex justify-center">
-                    <img src="habitbe-hero.png" alt="HabitBe habit tracker app screenshot on iPhone" class="object-contain max-h-full drop-shadow-2xl transform rotate-[-2deg] hover:rotate-0 transition-transform duration-700">
+                    <img src="habitbe-hero.png" alt="HabitBe habit tracker app screenshot on iPhone, iPad, and Mac" class="object-contain max-h-full drop-shadow-[0_35px_60px_rgba(0,0,0,0.6)] transform rotate-[-2deg]">
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Trusted By / Categories -->
-    <div class="border-y border-neutral-800 bg-neutral-800/50 py-10">
+    <div class="relative border-y border-neutral-800 bg-gradient-to-b from-neutral-800/60 to-neutral-800/30 py-10">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent"></div>
     <div class="max-w-7xl mx-auto px-6 text-center">
         <p class="text-sm font-semibold text-neutral-400 uppercase tracking-widest mb-8">
             Built for building better habits
@@ -300,28 +463,28 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div class="flex flex-col items-center gap-3 group">
-                <div class="w-12 h-12 rounded-full bg-brand-900/40 flex items-center justify-center text-brand-400 text-xl group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                <div class="w-12 h-12 rounded-2xl icon-badge flex items-center justify-center text-brand-400 text-xl group-hover:text-white transition-colors duration-300">
                     <i class="ph ph-check-circle"></i>
                 </div>
                 <span class="text-neutral-200 font-medium">Daily Habits</span>
             </div>
 
             <div class="flex flex-col items-center gap-3 group">
-                <div class="w-12 h-12 rounded-full bg-brand-900/40 flex items-center justify-center text-brand-400 text-xl group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                <div class="w-12 h-12 rounded-2xl icon-badge flex items-center justify-center text-brand-400 text-xl group-hover:text-white transition-colors duration-300">
                     <i class="ph ph-chart-line-up"></i>
                 </div>
                 <span class="text-neutral-200 font-medium">Progress Tracking</span>
             </div>
 
             <div class="flex flex-col items-center gap-3 group">
-                <div class="w-12 h-12 rounded-full bg-brand-900/40 flex items-center justify-center text-brand-400 text-xl group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                <div class="w-12 h-12 rounded-2xl icon-badge flex items-center justify-center text-brand-400 text-xl group-hover:text-white transition-colors duration-300">
                     <i class="ph ph-bell-simple"></i>
                 </div>
                 <span class="text-neutral-200 font-medium">Reminders</span>
             </div>
 
             <div class="flex flex-col items-center gap-3 group">
-                <div class="w-12 h-12 rounded-full bg-brand-900/40 flex items-center justify-center text-brand-400 text-xl group-hover:bg-brand-500 group-hover:text-white transition-colors">
+                <div class="w-12 h-12 rounded-2xl icon-badge flex items-center justify-center text-brand-400 text-xl group-hover:text-white transition-colors duration-300">
                     <i class="ph ph-shield-check"></i>
                 </div>
                 <span class="text-neutral-200 font-medium">Privacy-First</span>
@@ -332,8 +495,9 @@
 
 
     <!-- Feature Grid Section with 4:3 Image Placeholders -->
-<section id="features" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-6">
+<section id="features" class="py-24 relative overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[60rem] h-[30rem] bg-brand-900/25 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative">
         <div class="text-center max-w-2xl mx-auto mb-16 reveal">
             <h2 class="text-3xl md:text-5xl font-display font-bold text-neutral-100 mb-4">Everything to Stay Consistent.</h2>
             <p class="text-neutral-300 text-lg">HabitBe helps you track habits, spot progress, and stay on track—without the clutter.</p>
@@ -341,8 +505,8 @@
 
         <div class="grid md:grid-cols-3 gap-8">
             <!-- Feature 1: Habit Tracking -->
-            <div class="group relative bg-neutral-800 border border-neutral-700 hover:border-brand-500/30 rounded-3xl p-6 transition-all hover:shadow-xl hover:shadow-brand-500/5 reveal delay-100 flex flex-col">
-                <div class="w-12 h-12 bg-brand-900/40 rounded-2xl flex items-center justify-center text-brand-400 text-2xl mb-6">
+            <div class="group relative feature-card rounded-3xl p-6 reveal delay-100 flex flex-col">
+                <div class="w-12 h-12 icon-badge rounded-2xl flex items-center justify-center text-brand-400 text-2xl mb-6">
                     <i class="ph ph-check-circle"></i>
                 </div>
                 <h3 class="text-xl font-bold text-neutral-100 mb-2">Track Your Habits</h3>
@@ -350,7 +514,7 @@
                 <p class="text-neutral-300 text-sm leading-relaxed mb-6 flex-grow">
                     Create habits in seconds and check them off daily. Keep everything clean, focused, and easy to maintain.
                 </p>
-                <div class="overflow-hidden rounded-xl shadow-lg reveal delay-200">
+                <div class="reveal delay-200">
                     <img src="DailyCheckIns.png"
                          alt="Screenshot of habit tracking"
                          class="w-full h-full object-cover"
@@ -359,8 +523,8 @@
             </div>
 
             <!-- Feature 2: Insights / Stats -->
-            <div class="group relative bg-neutral-800 border border-neutral-700 hover:border-brand-500/30 rounded-3xl p-6 transition-all hover:shadow-xl hover:shadow-brand-500/5 reveal delay-200 flex flex-col">
-                <div class="w-12 h-12 bg-brand-900/40 rounded-2xl flex items-center justify-center text-brand-400 text-2xl mb-6">
+            <div class="group relative feature-card rounded-3xl p-6 reveal delay-200 flex flex-col">
+                <div class="w-12 h-12 icon-badge rounded-2xl flex items-center justify-center text-brand-400 text-2xl mb-6">
                     <i class="ph ph-chart-line-up"></i>
                 </div>
                 <h3 class="text-xl font-bold text-neutral-100 mb-2">See Your Progress</h3>
@@ -368,7 +532,7 @@
                 <p class="text-neutral-300 text-sm leading-relaxed mb-6 flex-grow">
                     Visualize streaks and trends to understand what's working—and what to improve over time.
                 </p>
-                <div class="overflow-hidden rounded-xl shadow-lg reveal delay-200">
+                <div class="reveal delay-200">
                     <img src="Stats.png"
                          alt="Screenshot of habit statistics"
                          class="w-full h-full object-cover"
@@ -377,8 +541,8 @@
             </div>
 
             <!-- Feature 3: Reminders / Widgets / Privacy -->
-            <div class="group relative bg-neutral-800 border border-neutral-700 hover:border-brand-500/30 rounded-3xl p-6 transition-all hover:shadow-xl hover:shadow-brand-500/5 reveal delay-300 flex flex-col">
-                <div class="w-12 h-12 bg-brand-900/40 rounded-2xl flex items-center justify-center text-brand-400 text-2xl mb-6">
+            <div class="group relative feature-card rounded-3xl p-6 reveal delay-300 flex flex-col">
+                <div class="w-12 h-12 icon-badge rounded-2xl flex items-center justify-center text-brand-400 text-2xl mb-6">
                     <i class="ph ph-bell-simple"></i>
                 </div>
                 <h3 class="text-xl font-bold text-neutral-100 mb-2">Stay On Track</h3>
@@ -386,7 +550,7 @@
                 <p class="text-neutral-300 text-sm leading-relaxed mb-6 flex-grow">
                     Get reminders and keep habits visible on your Home Screen—so you don't lose momentum.
                 </p>
-                <div class="overflow-hidden rounded-xl shadow-lg reveal delay-200">
+                <div class="reveal delay-200">
                     <img src="Widgets.png"
                          alt="Screenshot of reminders or widgets"
                          class="w-full h-full object-cover"
@@ -403,7 +567,7 @@
         <h2 class="text-3xl md:text-5xl font-display font-bold text-neutral-100 mb-6">What Our Users Say.</h2>
         <div class="flex items-center justify-center gap-3 mb-3">
             <span class="text-5xl font-display font-bold text-neutral-100">4.7</span>
-            <div class="flex items-center text-2xl gap-0.5">
+            <div class="flex items-center text-2xl gap-0.5 drop-shadow-[0_0_10px_rgba(250,204,21,0.4)]">
                 <i class="ph-fill ph-star text-yellow-400"></i>
                 <i class="ph-fill ph-star text-yellow-400"></i>
                 <i class="ph-fill ph-star text-yellow-400"></i>
@@ -414,76 +578,76 @@
         <p class="text-neutral-400 text-sm">351 Ratings on the App Store</p>
     </div>
 
-    <div class="relative reveal delay-200">
+    <div class="relative reveal delay-200 marquee-mask">
         <div class="scroll-track gap-6 px-3">
             <!-- First set -->
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I looked for a while for a habit tracker that allows me the freedom to track based on a weekly basis without having to specify days per habit. Finally found the perfect one! No account needed, so data stays local and private. I honestly don't know why this is not already App of the Year! It is for me.</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">Besides the many already described positive qualities, the outstanding widget stands out above all. Without having to open the app, you can directly check off activities and see your progress immediately, even for multi-step activities. This makes usage simple and hassle-free — for me, an unbeatable argument! Additionally, it's one of the few apps without developer-side data hunger, which is a definitive privacy advantage! Quick support for inquiries. Thank you!</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I love this app. It works well, has a nice UI, and has all the functionality I've been looking for in a habit tracker. In addition, it seems like it doesn't collect user data. Not only that but you can buy it with a one-time fee instead of a subscription! Overall, this feels like an app with integrity and I'm happy to support it.</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">Super customizable. Great design. Diverse range of data viewing options. Hands down the best habit tracker I've used.</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">This app finally meets my standards. I searched the App Store for a long time for exactly this kind of app. Thank you very much for the broad free package. The premium version with its one-time payment has also completely convinced me. 🤙</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">Super beautiful, sleek app. After a long search for the perfect habit tracker, I finally found it. Fair price for the Pro version! Many thanks to the developer. ❤️</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I tried so many habit tracker apps but this one is my favorite. I really like the interface and the widgets. Also I had some issues but the developer contacted me and solved everything so what can I ask more? Thank you so much! I obviously recommend this app! 🦊</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I downloaded a whole bunch of habit trackers to find the best one. This one is exactly what I was looking for. Perfectly customizable for weekly goals, great visualization, attention to detail but without too much clutter. I'm an iOS app developer myself and I know how much work goes into an app like this. I bought the full version and would have happily paid three times as much :)</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">There's a lot of habit trackers in the app store. Many are either badly designed or have an expensive subscription model. Well, after doing some digging I can say that this app here is the one you need. It's super well designed, feature packed and has a friendly one time payment. I can't understand why people aren't talking about it! It truly gives the big names in the category a run for their money. Try it!</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">This is the best designed habit app I have seen. It is very intuitive and functionality rich. The best thing is the price for the Pro version and no subscription 😀. There are so many subscription options out there that cost as much per month as this Pro version is to buy and are nowhere near as good. Keep it up!</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">The product does everything I need, at a fair one-time price, with a beautiful design and very fast support. Excited to see what's coming next. :)</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
@@ -491,73 +655,73 @@
             </div>
 
             <!-- Duplicate set for seamless loop -->
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I looked for a while for a habit tracker that allows me the freedom to track based on a weekly basis without having to specify days per habit. Finally found the perfect one! No account needed, so data stays local and private. I honestly don't know why this is not already App of the Year! It is for me.</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">Besides the many already described positive qualities, the outstanding widget stands out above all. Without having to open the app, you can directly check off activities and see your progress immediately, even for multi-step activities. This makes usage simple and hassle-free — for me, an unbeatable argument! Additionally, it's one of the few apps without developer-side data hunger, which is a definitive privacy advantage! Quick support for inquiries. Thank you!</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I love this app. It works well, has a nice UI, and has all the functionality I've been looking for in a habit tracker. In addition, it seems like it doesn't collect user data. Not only that but you can buy it with a one-time fee instead of a subscription! Overall, this feels like an app with integrity and I'm happy to support it.</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">Super customizable. Great design. Diverse range of data viewing options. Hands down the best habit tracker I've used.</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">This app finally meets my standards. I searched the App Store for a long time for exactly this kind of app. Thank you very much for the broad free package. The premium version with its one-time payment has also completely convinced me. 🤙</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">Super beautiful, sleek app. After a long search for the perfect habit tracker, I finally found it. Fair price for the Pro version! Many thanks to the developer. ❤️</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I tried so many habit tracker apps but this one is my favorite. I really like the interface and the widgets. Also I had some issues but the developer contacted me and solved everything so what can I ask more? Thank you so much! I obviously recommend this app! 🦊</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">I downloaded a whole bunch of habit trackers to find the best one. This one is exactly what I was looking for. Perfectly customizable for weekly goals, great visualization, attention to detail but without too much clutter. I'm an iOS app developer myself and I know how much work goes into an app like this. I bought the full version and would have happily paid three times as much :)</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">There's a lot of habit trackers in the app store. Many are either badly designed or have an expensive subscription model. Well, after doing some digging I can say that this app here is the one you need. It's super well designed, feature packed and has a friendly one time payment. I can't understand why people aren't talking about it! It truly gives the big names in the category a run for their money. Try it!</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">This is the best designed habit app I have seen. It is very intuitive and functionality rich. The best thing is the price for the Pro version and no subscription 😀. There are so many subscription options out there that cost as much per month as this Pro version is to buy and are nowhere near as good. Keep it up!</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
                 <p class="text-neutral-300 text-sm leading-relaxed">The product does everything I need, at a fair one-time price, with a beautiful design and very fast support. Excited to see what's coming next. :)</p>
             </div>
-            <div class="min-w-[350px] max-w-[350px] bg-neutral-800 border border-neutral-700 rounded-2xl p-6 flex flex-col gap-4">
+            <div class="min-w-[350px] max-w-[350px] review-card rounded-2xl p-6 flex flex-col gap-4">
                 <div class="flex text-yellow-400 text-sm gap-0.5">
                     <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
                 </div>
@@ -566,17 +730,31 @@
         </div>
     </div>
 
-    <div class="flex justify-center mt-16 reveal delay-300">
-        <a href="https://apps.apple.com/de/app/habit-tracker-habitbe/id1527811684" target="_blank"
-           class="px-10 py-4 bg-brand-500 text-white hover:bg-brand-600 rounded-full font-bold text-lg transition-all shadow-lg shadow-brand-500/30 hover:scale-105 flex items-center justify-center gap-2">
-            <i class="ph ph-download-simple font-bold"></i>
-            Download on the App Store
-        </a>
+    <div class="max-w-4xl mx-auto px-6 mt-20 reveal delay-300">
+        <div class="cta-panel relative overflow-hidden rounded-3xl px-8 py-12 md:px-16 md:py-16 text-center">
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-brand-500/20 rounded-full blur-[80px] animate-float-slow pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/15 rounded-full blur-[80px] animate-float pointer-events-none"></div>
+
+            <div class="relative">
+                <h3 class="text-3xl md:text-4xl font-display font-bold text-neutral-100 mb-4">Start building better habits <span class="text-gradient">today.</span></h3>
+                <p class="text-neutral-300 mb-8 max-w-xl mx-auto">Free to download, no account needed, and your data stays on your device. Upgrade once — keep it forever.</p>
+                <a href="https://apps.apple.com/de/app/habit-tracker-habitbe/id1527811684" target="_blank"
+                   class="btn-primary inline-flex px-10 py-4 text-white rounded-full font-bold text-lg items-center justify-center gap-3">
+                    <i class="ph ph-download-simple font-bold"></i>
+                    Download on the App Store
+                </a>
+                <div class="mt-6 flex items-center justify-center gap-6 text-sm text-neutral-400">
+                    <div class="flex items-center gap-2"><i class="ph ph-shield-check text-brand-400"></i> Privacy-first</div>
+                    <div class="flex items-center gap-2"><i class="ph ph-credit-card text-brand-400"></i> One-time purchase</div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
     <!-- Footer -->
-    <footer class="bg-neutral-900 border-t border-neutral-800 pt-16 pb-8">
+    <footer class="relative bg-neutral-900 border-t border-neutral-800 pt-16 pb-8">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent"></div>
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-4 gap-12 mb-16">
                 <div class="col-span-1 md:col-span-2">
@@ -625,7 +803,8 @@
             menu.classList.toggle('flex');
         }
 
-        // Navbar Blur Effect on Scroll
+        // Navbar Blur Effect + Scroll Progress Bar
+        const progressBar = document.getElementById('scroll-progress');
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -633,7 +812,11 @@
             } else {
                 nav.classList.remove('glass', 'shadow-sm');
             }
-        });
+
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            progressBar.style.width = progress + '%';
+        }, { passive: true });
 
         // Intersection Observer for Fade-in Animations
         const observerOptions = {

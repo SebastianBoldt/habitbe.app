@@ -1,0 +1,16 @@
+{
+  "name": "habitbe.app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static website for the HabitBe app",
+  "scripts": {
+    "dev": "python3 -m http.server 4324",
+    "start": "npm run dev",
+    "build:css": "tailwindcss -i tailwind.css -o site.css --minify",
+    "build:de": "node build-de.js",
+    "build": "npm run build:css && npm run build:de"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

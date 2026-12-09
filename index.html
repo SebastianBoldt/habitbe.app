@@ -63,34 +63,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
 
-    <!-- Tailwind CSS. Colours point at the CSS variables below, so light and dark share one markup. -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        const token = name => `rgb(var(--${name}) / <alpha-value>)`;
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
-                    },
-                    colors: {
-                        ink: token('ink'),       // page
-                        panel: token('panel'),   // raised surfaces
-                        strong: token('strong'), // headings
-                        text: token('text'),
-                        muted: token('muted'),
-                        dim: token('dim'),
-                        brand: token('brand'),   // HabitBe indigo: buttons, links, progress
-                        violet: token('violet'), // second colour of the HabitBe gradient
-                        star: token('star'),     // rating stars
-                        line: 'var(--line)',
-                    },
-                },
-            },
-        };
-    </script>
 
     <style>
         /* Dark is the default, like the app. Values are RGB triplets so Tailwind can add opacity.
@@ -297,6 +269,9 @@
         }
     </style>
 
+    <!-- Tailwind, prebuilt: npm run build:css. After the styles above, so utilities win as before. -->
+    <link rel="stylesheet" href="/site.css">
+
     <!-- Structured Data: SoftwareApplication -->
     <script type="application/ld+json">
     {
@@ -349,7 +324,7 @@
     <nav class="fixed w-full z-50 top-0 transition-colors duration-200" id="navbar">
         <div class="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center gap-4">
             <a href="#" class="text-lg font-semibold tracking-tight text-strong flex items-center gap-2.5">
-                <img src="/AppIcon.png" alt="HabitBe" class="w-7 h-7 rounded-md object-cover">
+                <img src="/AppIcon.png" width="205" height="205" alt="HabitBe" class="w-7 h-7 rounded-md object-cover">
                 <span>HabitBe</span>
             </a>
 
@@ -422,7 +397,7 @@
             </div>
 
             <div class="lg:col-span-6 reveal">
-                <img src="/habitbe-hero.png" alt="HabitBe habit tracker app on iPhone: statistics, widgets and the habit list" data-i18n-attr="alt:alt.hero" class="hero-shot w-full max-w-[540px] mx-auto" width="1478" height="1343">
+                <img src="/habitbe-hero.webp" fetchpriority="high" alt="HabitBe habit tracker app on iPhone: statistics, widgets and the habit list" data-i18n-attr="alt:alt.hero" class="hero-shot w-full max-w-[540px] mx-auto" width="1080" height="982">
             </div>
         </div>
 
@@ -471,19 +446,19 @@
                     <div class="lbl mb-4" data-i18n="a.label">A · Check-ins</div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="a.h3">Track your habits</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="a.p">Create habits in seconds and check them off daily. Keep everything clean, focused and easy to maintain.</p>
-                    <div class="phone-crop"><img src="/DailyCheckIns.png" alt="HabitBe habit list with daily check-ins and weekly progress" data-i18n-attr="alt:alt.a" loading="lazy"></div>
+                    <div class="phone-crop"><img src="/DailyCheckIns.webp" width="600" height="1182" alt="HabitBe habit list with daily check-ins and weekly progress" data-i18n-attr="alt:alt.a" loading="lazy"></div>
                 </div>
                 <div class="p-6 flex flex-col bg-ink reveal">
                     <div class="lbl mb-4" data-i18n="b.label">B · Insights</div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="b.h3">See your progress</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="b.p">Visualise streaks and trends to understand what's working - and what to improve over time.</p>
-                    <div class="phone-crop"><img src="/Stats.png" alt="HabitBe statistics: yearly overview, weekly statistics and best days" data-i18n-attr="alt:alt.b" loading="lazy"></div>
+                    <div class="phone-crop"><img src="/Stats.webp" width="600" height="1181" alt="HabitBe statistics: yearly overview, weekly statistics and best days" data-i18n-attr="alt:alt.b" loading="lazy"></div>
                 </div>
                 <div class="p-6 flex flex-col bg-ink reveal">
                     <div class="lbl mb-4" data-i18n="c.label">C · Reminders and widgets</div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="c.h3">Stay on track</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="c.p">Get reminders and keep habits visible on your Home Screen - so you don't lose momentum.</p>
-                    <div class="phone-crop"><img src="/Widgets.png" alt="HabitBe Home Screen widgets" data-i18n-attr="alt:alt.c" loading="lazy"></div>
+                    <div class="phone-crop"><img src="/Widgets.webp" width="600" height="1180" alt="HabitBe Home Screen widgets" data-i18n-attr="alt:alt.c" loading="lazy"></div>
                 </div>
             </div>
         </div>
@@ -600,7 +575,7 @@
     <section id="download" class="py-20 lg:py-28 scroll-mt-16">
         <div class="max-w-6xl mx-auto px-6">
             <div class="border border-line rounded-lg bg-panel/60 p-8 md:p-12 grid md:grid-cols-[auto_1fr_auto] gap-8 items-center reveal">
-                <img src="/AppIcon.png" alt="HabitBe" class="w-20 h-20 rounded-[1.1rem]">
+                <img src="/AppIcon.png" width="205" height="205" alt="HabitBe" class="w-20 h-20 rounded-[1.1rem]">
                 <div>
                     <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-strong mb-2" data-i18n="download.h2">Start building better habits today.</h2>
                     <p class="text-muted" data-i18n="download.p">Free to download, no account needed. Upgrade once - keep it forever.</p>
@@ -619,7 +594,7 @@
             <div class="grid md:grid-cols-4 gap-10 mb-14">
                 <div class="md:col-span-2">
                     <a href="#" class="text-lg font-semibold tracking-tight text-strong flex items-center gap-2.5 mb-3">
-                        <img src="/AppIcon.png" alt="HabitBe" class="w-7 h-7 rounded-md object-cover">
+                        <img src="/AppIcon.png" width="205" height="205" alt="HabitBe" class="w-7 h-7 rounded-md object-cover">
                         <span>HabitBe</span>
                     </a>
                     <p class="text-muted max-w-sm text-sm leading-relaxed" data-i18n="footer.p">Habit tracker with no frills. For iPhone, iPad and Mac.</p>
